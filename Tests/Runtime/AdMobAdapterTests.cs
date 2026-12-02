@@ -1,47 +1,24 @@
 using System;
 using System.Collections.Generic;
-using Chartboost.Logging;
 using Chartboost.Mediation.AdMob;
-using Chartboost.Tests.Runtime;
+using Chartboost.Testing;
 using NUnit.Framework;
 
 namespace Chartboost.Tests
 {
-    internal class AdMobAdapterTests : DebugLogLevelFixture
+    internal class AdMobAdapterTests
     {
         [Test]
-        public void AdapterNativeVersion()
-            => TestUtilities.TestStringGetter(() => AdMobAdapter.AdapterNativeVersion);
+        public void Identity() => AdapterContract.AssertIdentity("admob", "AdMob", AdMobAdapter.AdapterUnityVersion,
+            AdMobAdapter.PartnerIdentifier, AdMobAdapter.PartnerDisplayName, AdMobAdapter.AdapterNativeVersion, AdMobAdapter.PartnerSDKVersion);
 
         [Test]
-        public void PartnerSDKVersion()
-            => TestUtilities.TestStringGetter(() => AdMobAdapter.PartnerSDKVersion);
+        public void TestDeviceIdsKeepsItsValue()
+            => AdapterContract.AssertKeeps<IReadOnlyCollection<string>>(() => AdMobAdapter.TestDeviceIds, value => AdMobAdapter.TestDeviceIds = value,
+                new[] { "33BE2250B43518CCDA7DE426D04EE231", "33BE2250B43518CCDA7DE426D04EE232" }, Array.Empty<string>());
 
         [Test]
-        public void PartnerIdentifier()
-            => TestUtilities.TestStringGetter(() => AdMobAdapter.PartnerIdentifier);
-
-        [Test]
-        public void PartnerDisplayName()
-            => TestUtilities.TestStringGetter(() => AdMobAdapter.PartnerDisplayName);
-
-        [Test]
-        public void TestDeviceIds()
-        {
-            Assert.AreEqual(Array.Empty<string>(), AdMobAdapter.TestDeviceIds);
-            
-            var testDeviceIds = new List<string>
-            {
-                "33BE2250B43518CCDA7DE426D04EE231",
-                "33BE2250B43518CCDA7DE426D04EE232",
-                "33BE2250B43518CCDA7DE426D04EE233"
-            };
-
-            AdMobAdapter.TestDeviceIds = testDeviceIds;
-            Assert.AreEqual(testDeviceIds ,AdMobAdapter.TestDeviceIds);
-            LogController.Log($"Test Device Ids: {Json.JsonTools.SerializeObject(AdMobAdapter.TestDeviceIds)}", LogLevel.Debug);
-            AdMobAdapter.TestDeviceIds = null;
-            Assert.AreEqual(Array.Empty<string>(), AdMobAdapter.TestDeviceIds);
-        }
+        public void TestDeviceIdsReadsEmptyAfterNull()
+            => AdapterContract.AssertNullReadsEmpty(() => AdMobAdapter.TestDeviceIds, value => AdMobAdapter.TestDeviceIds = value);
     }
 }

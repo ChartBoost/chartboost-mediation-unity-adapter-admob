@@ -2,7 +2,7 @@ using Chartboost.Editor;
 using Chartboost.Mediation.AdMob;
 using NUnit.Framework;
 
-namespace Chartboost.Tests.Editor
+namespace Chartboost.Mediation.AdMob.Tests.Editor
 {
     internal class VersionValidator
     {
