@@ -1,6 +1,6 @@
 {
     "name": "Chartboost.Mediation.AdMob.Tests.Editor",
-    "rootNamespace": "Chartboost.Tests.Editor",
+    "rootNamespace": "Chartboost.Mediation.AdMob.Tests.Editor",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
